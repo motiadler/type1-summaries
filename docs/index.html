@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סיכומי Type One Talks</title>
+<meta name="claude:search" content="A personal Hebrew site that summarizes nutrition videos from a YouTube channel about diabetes. A home page lists the summarized videos as cards; each summary shows a winner, recipes with frames from the video, ingredients with their source, every food tested in green, yellow and red, and links to each moment in the video with Hebrew subtitles.">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101412);--ink:light-dark(#16201b,#e9efe9);--mut:light-dark(#5a6660,#a3b0a8);--line:light-dark(#e3e8e4,#2a3530);--card:light-dark(#f4f7f4,#18201c);--g:#1f9d55;--y:#e0a100;--r:#d93a2b;--n:#7a8a82;--acc:light-dark(#0b5d3b,#5fd39a);--hd:light-dark(#0b5d3b,#123d2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+a{color:var(--acc)}h1,h2,h3,h4{line-height:1.15;margin:0}
+.w{max-width:1040px;margin:auto;padding:0 18px}
+.ts{font-size:13px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:2px 9px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.ts::before{content:"▶";font-size:9px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;flex:none}
+.src{font-size:12px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.sv{background:light-dark(#dff3e7,#1d3a2a)}.ss{background:light-dark(#e3ecff,#1d2a45)}.sm{border:1px dashed var(--mut);color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--hd);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 1px 0 rgba(255,255,255,.15)}
+.top .w{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.top a.brand{color:#fff;text-decoration:none;font-weight:800;margin-inline-end:auto}
+.top .btn,.top select{font:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:10px;min-height:44px;padding:6px 12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.top select option{color:#16201b;background:#fff}
+.top .btn:focus-visible,.top select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.top .btn[hidden]{display:none}
+@media(max-width:520px){.top a.brand{font-size:15px}.top select{max-width:52vw}}
+header.hero{background:var(--hd);color:#fff;padding:18px 0 34px}
+header.hero .k{font-size:14px;opacity:.85}
+header.hero h1{font-size:clamp(30px,5.5vw,48px);font-weight:800;margin:8px 0 10px}
+header.hero p{margin:0 0 18px;max-width:66ch;opacity:.95}
+.go{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0b5d3b;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 18px;min-height:44px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--mut);padding:14px 0;border-bottom:1px solid var(--line)}
+nav.scroll{display:flex;gap:6px;padding:10px 0;white-space:nowrap}
+nav.scroll a{text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;min-height:36px;display:inline-flex;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;padding:24px 0 50px}
+.vc{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.vc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.vc div{padding:14px 16px}
+.vc h2{font-size:21px;margin-bottom:6px}
+.vc p{margin:0;color:var(--mut);font-size:14px}
+.vc:focus-visible{outline:3px solid var(--acc)}
+</style>
+<div class="top"><div class="w"><a class="brand" href="#">סיכומי Type One Talks</a><a class="btn" id="homeBtn" href="#" hidden>⌂ כל הסרטונים</a><label class="sr" for="pick" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">מעבר לסרטון</label><select id="pick"><option value="">מעבר לסרטון…</option></select></div></div>
+<main id="app"></main>
+
+<style>
+.win{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;margin:20px 0 10px}
+.win img{width:100%;border-radius:16px;display:block}
+.win h2{font-size:clamp(24px,3.6vw,32px);margin-bottom:10px}
+.win ul{padding-right:20px;margin:8px 0}
+@media(max-width:700px){.win{grid-template-columns:minmax(0,1fr)}}
+.sec{font-size:clamp(24px,3.4vw,30px);margin:38px 0 6px}
+.sub{color:var(--mut);margin:0 0 16px}
+.rc{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:22px}
+.rc .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.rc .top2.noimg{grid-template-columns:minmax(0,1fr)}
+.rc img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/9}
+.rc .hd{padding:18px;border-top:6px solid;background:var(--card)}
+.rc h3{font-size:24px;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nut{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+.nut div{background:var(--bg);border-radius:10px;padding:8px;text-align:center}
+.nut b{display:block;font-size:22px}
+.nut span{font-size:13px;color:var(--mut)}
+.rc .bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;padding:18px}
+.rc h4{font-size:17px;margin:4px 0 8px}
+.ing{width:100%;border-collapse:collapse;font-size:15px}
+.ing td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
+.ing td:nth-child(2){color:var(--mut)}
+.rc ol{margin:0;padding-right:20px}.rc ol li{margin-bottom:8px}
+.res{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:6px}
+.res div{background:var(--card);border-radius:12px;padding:10px 14px;font-size:15px}
+.res b{display:block;font-size:14px;color:var(--mut);font-weight:500}
+@media(max-width:760px){.rc .top2,.rc .bd{grid-template-columns:minmax(0,1fr)}}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.flt button{font:inherit;min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.food{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.food .dot{margin-top:7px}
+.food h3{font-size:19px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.score{font-size:13px;background:var(--card);border-radius:8px;padding:2px 8px;font-weight:500}
+.food dl{margin:6px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;font-size:15px}
+.food dt{color:var(--mut)}.food dd{margin:0}
+@media(max-width:480px){.food dl{grid-template-columns:minmax(0,1fr)}.food dt{margin-top:4px}}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rules div{background:var(--card);border-radius:14px;padding:14px 16px}
+.rules b{display:block;font-size:17px;margin-bottom:2px}
+@media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}}
+.box{border-radius:14px;padding:16px 18px;margin-top:14px;border:2px solid var(--acc)}
+.box h3{font-size:19px;margin-bottom:6px}
+.box ul{margin:0;padding-right:20px}
+footer{color:var(--mut);font-size:14px;padding:30px 0 50px}
+.back{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:6px 12px;min-height:44px;margin-bottom:14px}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:34px 0 0}
+.pn a{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);min-height:44px}
+.pn a span{display:block;font-size:13px;color:var(--mut)}
+.pn a b{font-size:17px}
+.pn .nx{text-align:left}
+.pn .home{grid-column:1/-1;text-align:center;font-weight:700}
+.load{padding:40px 0;color:var(--mut)}
+</style>
+
+<script>
+{
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C={g:'var(--g)',y:'var(--y)',r:'var(--r)'};
+const col=b=>C[b]||'var(--n)';
+const SRC={v:'<span class="src sv">בסרטון</span>',s:'<span class="src ss">על המסך</span>',m:'<span class="src sm">הצעה</span>'};
+const NUT=['פחמימות','סיבים','חלבון','שומן'];
+let V=[];
+const url=(id,s)=>`https://www.youtube.com/watch?v=${id}${s?`&t=${s}s`:''}&cc_load_policy=1&cc_lang_pref=iw&hl=iw`;
+const ts=(id,s)=>`<a class="ts" href="${url(id,s)}" target="_blank" rel="noopener">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</a>`;
+const img=k=>k?`img/${k}.jpg`:'';
+
+function home(){
+  document.title='סיכומי Type One Talks';
+  app.innerHTML=`<header class="hero"><div class="w"><div class="k">אתר פרטי · ${V.length} סרטונים</div><h1>סיכומי תזונה מהערוץ Type One Talks</h1><p>סיכום מורחב בעברית לכל סרטון: מה נבדק, מה קרה לסוכר, מתכונים ותפריטים, וקישור לכל רגע בסרטון עם כתוביות בעברית.</p></div></header>
+  <div class="w grid">${V.map(v=>`<a class="vc" href="#${esc(v.slug)}"><img src="${img(v.hero)}" alt=""><div><h2>${esc(v.title)}</h2><p>${esc(v.meta)}</p><p>${v.recipes.length} מתכונים · ${v.items.length} מאכלים נבדקו</p></div></a>`).join('')}</div>`;
+}
+
+function page(v){
+  document.title=v.title;
+  const id=v.id, T=s=>ts(id,s);
+  const recipe=r=>`<article class="rc"><div class="top2${r.img?'':' noimg'}">${r.img?`<img src="${img(r.img)}" alt="${esc(r.n)} מתוך הסרטון" loading="lazy">`:''}<div class="hd" style="border-color:${col(r.b)}"><h3><span class="dot" style="background:${col(r.b)}"></span>${esc(r.n)} ${T(r.t)}</h3>${r.nut?`<div class="nut">${r.nut.map((x,i)=>x==null?'':`<div><b>${x}</b><span>${NUT[i]} (גרם)</span></div>`).join('')}</div><div style="font-size:13px;color:var(--mut)">${SRC[r.nut_src]||''} למנה שלו</div>`:''}</div></div><div class="bd"><div><h4>מרכיבים</h4><table class="ing"><tbody>${r.ing.map(i=>`<tr><td>${esc(i[0])}</td><td>${esc(i[1])}</td><td>${SRC[i[2]]}</td></tr>`).join('')}</tbody></table></div><div><h4>אופן ההכנה</h4><ol>${r.st.map(s=>`<li>${esc(s[0])} ${SRC[s[1]]}</li>`).join('')}</ol></div><div class="res">${r.res.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div></div></article>`;
+  const i=V.indexOf(v), prev=V[i-1], next=V[i+1];
+  app.innerHTML=`<header class="hero"><div class="w"><a class="back" href="#">→ חזרה לכל הסרטונים</a><div class="k">Type One Talks · ${esc(v.meta)} · כתוביות ${v.captions=='auto'?'אוטומטיות':'של היוצר'}</div><h1>${esc(v.title)}</h1><p>${esc(v.intro)}</p><a class="go" href="${url(id,0)}" target="_blank" rel="noopener">▶ צפייה בסרטון עם כתוביות בעברית</a></div></header>
+  <div class="w"><div class="legend"><span>מקור כל פרט:</span><span>${SRC.v} נאמר בקול</span><span>${SRC.s} הופיע בתמונה</span><span>${SRC.m} השלמה שלי, לא מהסרטון</span></div>
+  <nav class="scroll" id="jump"><a href="#" data-s="recipes">מתכונים</a><a href="#" data-s="foods">כל המאכלים</a><a href="#" data-s="rules">עקרונות</a><a href="#" data-s="insulin">אינסולין</a></nav></div>
+  <section class="w"><div class="win">${v.winner.img?`<img src="${img(v.winner.img)}" alt="${esc(v.winner.title)}">`:''}<div><h2>${esc(v.winner.title)}</h2><ul>${v.winner.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><p>${esc(v.winner.note)}</p>${T(v.winner.t)}</div></div></section>
+  <section class="w" id="recipes"><h2 class="sec">מתכונים ותפריטים מהסרטון</h2><p class="sub">התמונות לקוחות מהסרטון. כמויות שלא נאמרו בסרטון מסומנות "הצעה" ונועדו לנקודת התחלה בלבד.</p>${v.recipes.map(recipe).join('')}</section>
+  <section class="w" id="foods"><h2 class="sec">כל מה שנבדק</h2><div class="flt" id="flt"><button aria-pressed="true" data-b="all">הכול</button><button aria-pressed="false" data-b="g"><span class="dot" style="background:var(--g)"></span>ירוק</button><button aria-pressed="false" data-b="y"><span class="dot" style="background:var(--y)"></span>צהוב</button><button aria-pressed="false" data-b="r"><span class="dot" style="background:var(--r)"></span>אדום</button></div><div id="list"></div></section>
+  <section class="w" id="rules"><h2 class="sec">עקרונות שעולים מהסרטון</h2><div class="rules">${v.rules.map(r=>`<div><b>${esc(r[0])}</b>${esc(r[1])} ${T(r[2])}</div>`).join('')}</div></section>
+  <section class="w" id="insulin"><div class="box"><h3>מה הוא עשה עם אינסולין</h3><p style="margin:0 0 8px">ניסיון אישי של חולה סוג 1, לא המלצה. כל שינוי בטיפול נעשה מול הצוות המטפל.</p><ul>${v.insulin.map(i=>`<li>${esc(i[0])} ${T(i[1])}</li>`).join('')}</ul></div>
+  <nav class="pn" aria-label="מעבר בין סרטונים">${prev?`<a href="#${esc(prev.slug)}"><span>→ הסרטון הקודם</span><b>${esc(prev.title)}</b></a>`:'<div></div>'}${next?`<a class="nx" href="#${esc(next.slug)}"><span>הסרטון הבא ←</span><b>${esc(next.title)}</b></a>`:'<div></div>'}<a class="home" href="#">⌂ חזרה לכל הסרטונים</a></nav>
+  <footer>סיכום בעברית של "${esc(v.title_en)}" מהערוץ Type One Talks. היוצר מציין שאינו איש מקצוע רפואי. ${esc(v.sponsor)}</footer></section>`;
+  const list=document.getElementById('list');
+  const draw=b=>{list.innerHTML=v.items.filter(f=>b=='all'||f.b==b).map(f=>`<div class="food"><span class="dot" style="background:${col(f.b)}"></span><div><h3>${esc(f.n)} ${f.score?`<span class="score">טעם ${f.score[0]} · סוכר ${f.score[1]} · סה"כ ${f.score[2]}</span>`:''} ${T(f.t)}</h3><dl><dt>ערכים</dt><dd>${esc(f.vals)}</dd><dt>תגובת הסוכר</dt><dd>${esc(f.resp)}</dd>${f.note?`<dt>הערה</dt><dd>${esc(f.note)}</dd>`:''}</dl></div></div>`).join('')};
+  draw('all');
+  document.getElementById('jump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.s)?.scrollIntoView({behavior:'smooth'})});
+  document.getElementById('flt').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;document.querySelectorAll('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===t));draw(t.dataset.b)});
+}
+
+const pick=document.getElementById('pick'), homeBtn=document.getElementById('homeBtn');
+pick.addEventListener('change',()=>{if(pick.value)location.hash=pick.value});
+function route(){
+  const v=V.find(x=>x.slug==location.hash.slice(1));
+  if(v)page(v);else home();
+  pick.value=v?v.slug:''; homeBtn.hidden=!v;
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+app.innerHTML='<div class="w load">טוען…</div>';
+fetch('data/videos.json').then(r=>r.json()).then(d=>{V=d;pick.insertAdjacentHTML('beforeend',V.map(v=>`<option value="${esc(v.slug)}">${esc(v.title)}</option>`).join(''));route()}).catch(()=>{app.innerHTML='<div class="w load">לא הצלחתי לטעון את הנתונים.</div>'});
+}
+</script>
+</body>
+</html>

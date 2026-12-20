@@ -1,0 +1,441 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "video.schema.json",
+ "title": "Video summary",
+ "type": "object",
+ "required": [
+  "slug",
+  "id",
+  "title",
+  "title_en",
+  "meta",
+  "captions",
+  "hero",
+  "intro",
+  "winner",
+  "recipes",
+  "items",
+  "rules",
+  "insulin",
+  "sponsor"
+ ],
+ "properties": {
+  "slug": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+$"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[\\w-]{11}$"
+  },
+  "order": {
+   "type": "integer"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 3
+  },
+  "title_en": {
+   "type": "string"
+  },
+  "meta": {
+   "type": "string"
+  },
+  "captions": {
+   "enum": [
+    "manual",
+    "auto"
+   ]
+  },
+  "hero": {
+   "type": "string"
+  },
+  "intro": {
+   "type": "string",
+   "minLength": 40
+  },
+  "winner": {
+   "type": "object",
+   "required": [
+    "title",
+    "items",
+    "note",
+    "t"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "img": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "t": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "seconds from the start of the video"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "recipes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "n",
+     "b",
+     "t",
+     "ing",
+     "st",
+     "res"
+    ],
+    "properties": {
+     "n": {
+      "type": "string"
+     },
+     "b": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "g",
+       "y",
+       "r",
+       null
+      ],
+      "description": "green / yellow / red as the creator rated it; null = not rated"
+     },
+     "t": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "seconds from the start of the video"
+     },
+     "img": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "nut": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[carbs, fiber, protein, fat] grams for the creator's portion"
+     },
+     "nut_src": {
+      "type": "string",
+      "enum": [
+       "v",
+       "s",
+       "m"
+      ],
+      "description": "v = said in the video, s = shown on screen, m = my suggestion (not from the video)"
+     },
+     "ing": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "string",
+         "enum": [
+          "v",
+          "s",
+          "m"
+         ],
+         "description": "v = said in the video, s = shown on screen, m = my suggestion (not from the video)"
+        }
+       ],
+       "minItems": 3,
+       "maxItems": 3
+      }
+     },
+     "st": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string",
+         "enum": [
+          "v",
+          "s",
+          "m"
+         ],
+         "description": "v = said in the video, s = shown on screen, m = my suggestion (not from the video)"
+        }
+       ],
+       "minItems": 2,
+       "maxItems": 2
+      }
+     },
+     "res": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "minItems": 2,
+       "maxItems": 2
+      }
+     }
+    }
+   }
+  },
+  "items": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "n",
+     "b",
+     "t",
+     "vals",
+     "resp",
+     "note"
+    ],
+    "properties": {
+     "n": {
+      "type": "string"
+     },
+     "b": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "g",
+       "y",
+       "r",
+       null
+      ],
+      "description": "green / yellow / red as the creator rated it; null = not rated"
+     },
+     "t": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "seconds from the start of the video"
+     },
+     "vals": {
+      "type": "string"
+     },
+     "resp": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "score": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "[taste, blood sugar, total] when the video scores items"
+     },
+     "reviewed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "known issues a human looked at, e.g. score_sum"
+     }
+    }
+   }
+  },
+  "rules": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "prefixItems": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "string"
+     },
+     {
+      "type": "integer",
+      "minimum": 0,
+      "description": "seconds from the start of the video"
+     }
+    ],
+    "minItems": 3,
+    "maxItems": 3
+   }
+  },
+  "insulin": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "prefixItems": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "integer",
+      "minimum": 0,
+      "description": "seconds from the start of the video"
+     }
+    ],
+    "minItems": 2,
+    "maxItems": 2
+   }
+  },
+  "sponsor": {
+   "type": "string"
+  },
+  "verification": {
+   "type": "object",
+   "description": "Operating-standard verification block; filled by /new-video and required for every new summary",
+   "required": [
+    "beyond_the_ask",
+    "sources",
+    "methods",
+    "checks",
+    "not_verified",
+    "confidence",
+    "reviewed_by_human",
+    "checked_at"
+   ],
+   "properties": {
+    "beyond_the_ask": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "source",
+       "type"
+      ],
+      "properties": {
+       "source": {
+        "type": "string"
+       },
+       "type": {
+        "enum": [
+         "primary",
+         "processed"
+        ]
+       }
+      }
+     }
+    },
+    "methods": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "checks": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "check",
+       "criterion",
+       "result"
+      ],
+      "properties": {
+       "check": {
+        "type": "string"
+       },
+       "criterion": {
+        "type": "string"
+       },
+       "result": {
+        "enum": [
+         "pass",
+         "fail",
+         "not_run"
+        ]
+       },
+       "detail": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "not_verified": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "confidence": {
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ]
+    },
+    "reviewed_by_human": {
+     "type": "boolean"
+    },
+    "checked_at": {
+     "type": "string"
+    }
+   }
+  },
+  "failure": {
+   "type": "object",
+   "description": "set instead of content when the video cannot be summarized",
+   "properties": {
+    "reason": {
+     "enum": [
+      "no_captions",
+      "not_food",
+      "download_blocked",
+      "too_unclear"
+     ]
+    },
+    "detail": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

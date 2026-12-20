@@ -1,0 +1,8 @@
+# raw material from YouTube: never in the public repo
+work/
+*.mp4
+*.webm
+*.json3
+evals/runs/
+__pycache__/
+.venv/

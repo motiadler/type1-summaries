@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python scripts/fetch.py:*)",
+      "Bash(python scripts/check_fidelity.py:*)",
+      "Bash(python scripts/build_site.py:*)",
+      "Bash(python scripts/pick_frame.py:*)",
+      "Bash(python scripts/compare.py:*)",
+      "Bash(python scripts/list_videos.py:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(git add work:*)",
+      "Read(./evals/holdout/**)",
+      "Edit(./evals/holdout/**)",
+      "Edit(./docs/data/videos.json)",
+      "Edit(./.claude/settings.json)"
+    ]
+  }
+}
